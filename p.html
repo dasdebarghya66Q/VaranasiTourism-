@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Profile</title>
+<style>
+body{font-family:Arial;text-align:center;margin-top:50px}
+.box{border:1px solid #ccc;padding:20px;width:320px;margin:auto;border-radius:10px}
+input{display:block;margin:10px auto;padding:10px;width:260px}
+button{padding:10px 20px;margin:5px;border:none;cursor:pointer;color:white}
+.logoutBtn{background:orange}
+.deleteBtn{background:red}
+.changeBtn{background:green}
+.saveBtn{background:blue}
+a{color:blue}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>My Profile</h2>
+<p><b>Username:</b> <span id="showUsername"></span></p>
+<p><b>Email:</b> <span id="showEmail"></span></p>
+
+<hr>
+
+<!-- LOGOUT BUTTON -->
+<button class="logoutBtn" onclick="logout()">Logout</button>
+
+<!-- DELETE BUTTON -->
+<button class="deleteBtn" onclick="deleteAccount()">Delete Account</button>
+
+<hr>
+
+<!-- CHANGE PASSWORD -->
+<h3>Change Password</h3>
+<input type="password" id="oldPass" placeholder="Old Password">
+<input type="password" id="newPass" placeholder="New Password">
+<input type="password" id="confirmPass" placeholder="Confirm New Password">
+<button class="changeBtn" onclick="changePassword()">Change Password</button>
+
+<br><br>
+<a href="index.html">Back to Home</a>
+</div>
+
+<script>
+let loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+
+// login na thakle p.html e dhukte debe na
+if(!loggedInUser){
+  alert(" 😔 oops! Login first.");
+  window.location.href = "login.html";
+} else {
+  document.getElementById("showUsername").innerText = loggedInUser.username;
+  document.getElementById("showEmail").innerText = loggedInUser.email;
+}
+
+// 1. LOGOUT
+function logout(){
+  localStorage.removeItem("loggedInUser");
+  alert("😟 Logout successful!");
+  window.location.href = "login.html";
+}
+
+// 2. DELETE ACCOUNT
+function deleteAccount(){
+  let confirmDelete = confirm("⚠️ if you delete this account . You can't return this !");
+  if(!confirmDelete) return;
+
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+  // ei email er user take bad diye baki der rakho
+  users = users.filter(u => u.email !== loggedInUser.email);
+  localStorage.setItem("users", JSON.stringify(users));
+
+  // login tao muchhe dao
+  localStorage.removeItem("loggedInUser");
+  alert("Account deleted!");
+  window.location.href = "signin.html";
+}
+
+// 3. CHANGE PASSWORD
+function changePassword(){
+  let oldPass = document.getElementById("oldPass").value;
+  let newPass = document.getElementById("newPass").value;
+  let confirmPass = document.getElementById("confirmPass").value;
+
+  if(!oldPass || !newPass || !confirmPass){
+    alert("Sob gulo password er ghor fill koro!");
+    return;
+  }
+
+  if(oldPass !== loggedInUser.password){
+    alert("⚠️ old password wrong!");
+    return;
+  }
+
+  if(newPass !== confirmPass){
+    alert("password is wrong pls try again !");
+    return;
+  }
+
+  if(newPass.length < 4){
+    alert("⚠️ password will be atleast 4 character .");
+    return;
+  }
+
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+  // users list er bhitore ei user er password bodlao
+  for(let i=0; i<users.length; i++){
+    if(users[i].email === loggedInUser.email){
+      users[i].password = newPass;
+    }
+  }
+  localStorage.setItem("users", JSON.stringify(users));
+
+  // login e thaka user er password o bodlao
+  loggedInUser.password = newPass;
+  localStorage.setItem("loggedInUser", JSON.stringify(loggedInUser));
+
+  alert("Password changed!");
+  document.getElementById("oldPass").value = "";
+  document.getElementById("newPass").value = "";
+  document.getElementById("confirmPass").value = "";
+}
+</script>
+</body>
+</html>

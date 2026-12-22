@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Signin</title>
+<style>
+body{font-family:Arial;text-align:center;margin-top:80px}
+input{display:block;margin:10px auto;padding:10px;width:250px}
+button{padding:10px 20px;background:green;color:white;border:none;cursor:pointer}
+</style>
+</head>
+<body>
+<h2>Create Account</h2>
+<input type="text" id="username" placeholder="Username">
+<input type="email" id="email" placeholder="Email">
+<input type="password" id="password" placeholder="Password">
+<button onclick="createAccount()">Create</button>
+<p><a href="login.html">Already have account? Login</a></p>
+
+<script>
+function createAccount(){
+  let username = document.getElementById("username").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let password = document.getElementById("password").value;
+
+  if(!username || !email || !password){
+    alert("⚠️ opps! fill all of this.");
+    return;
+  }
+
+  // ager user gulo nao
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+
+  // ei email diye age account ache kina check
+  let exists = users.find(u => u.email === email);
+  if(exists){
+    alert(" ⚠️  already a account have ! pls Login .");
+    return;
+  }
+
+  // notun user save
+  let newUser = {username: username, email: email, password: password};
+  users.push(newUser);
+  localStorage.setItem("users", JSON.stringify(users));
+
+  // sathe sathe login koriye dao
+  localStorage.setItem("loggedInUser", JSON.stringify(newUser));
+  alert("😄 Login successful !");
+  window.location.href = "dyf.html";
+}
+</script>
+</body>
+</html>
