@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Varanasi tourism</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,sans-serif;
+}
+
+body{
+    background:#f8f8f8;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+    url("va.jpg");
+    background-size:cover;
+    background-position:center;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.hero-content h1{
+    font-size:60px;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    font-size:22px;
+    margin-bottom:25px;
+}
+
+.btn{
+    text-decoration:none;
+    background:#ff7b00;
+    color:white;
+    padding:15px 30px;
+    border-radius:30px;
+    font-weight:bold;
+}
+
+.btn:hover{
+    background:#ff5500;
+}
+    
+ .vid{
+    text-decoration:none;
+    background:green;
+    color:white;
+    padding:15px 30px;
+    border-radius:30px;
+    font-weight:bold;
+     cursor:pointer;
+}
+
+.vid:hover{
+    background:green;
+}
+
+/* SECTION */
+section{
+    padding:60px 8%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:40px;
+    color:#333;
+    margin-bottom:40px;
+}
+
+/* CARDS */
+.cards{
+    display:flex;
+    flex-direction:row;
+    scroll-snap-type: x mandatory; 
+    gap:25px;
+overflow-x:auto;
+padding:8px;
+}
+.cards .card{flex:0 0 240px; scroll-snap-align:start;}
+
+.card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:.3s;
+
+}
+
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card-content h3{
+    color:#ff6600;
+    margin-bottom:10px;
+}
+
+/* PACKAGE */
+.package{
+    background:#fff3e8;
+    text-align:center;
+}
+
+.price{
+    font-size:45px;
+    color:#ff5500;
+    margin:20px 0;
+}
+
+/* GALLERY */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:15px;
+   
+}
+
+.gallery img{
+    width:100%;
+    border-radius:12px;
+    height:220px;
+    object-fit:cover;
+   
+}
+
+/* FOOTER */
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+
+</style>
+
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <h1 style="color:rgb(214, 148, 48);font-family:Arial, Helvetica, sans-serif;font-style: italic ; ">বারানসী টুরিস্ম</h1>
+        <p style="color:#e7c146d2; ;">Discover the Spiritual Capital with UMDP tech</p>
+        <a href="#places" class="btn">শুরু করুন</a>
+        <a href="vtai.html" class="btn">স্বামীজী</a>
+    </div>
+</section>
+
+<!-- PLACES -->
+<section id="places">
+    <h2 class="section-title">সেরা আকর্ষন</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="kbhma.jpg">
+            <div class="card-content">
+                <h3> কাল ভৈরব মন্দির</h3>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="kbha.jpg">
+            <div class="card-content">
+                <h3> বেনারসী কাল ভৈরব</h3>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="gga.jpg">
+            <div class="card-content">
+                <h3>গঙ্গার ঘাট</h3>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="vga.jpg">
+            <div class="card-content">
+                <h3>রাত্রের গঙ্গা ঘাট</h3>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="v.jpg">
+            <div class="card-content">
+                <h3>দশাসমেধ ঘাট</h3>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="kvt.jpg">
+            <div class="card-content">
+                <h3>কাশী বিশ্বনাথ মন্দির </h3>
+                
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="rnfa.jpg">
+            <div class="card-content">
+                <h3>রামনগর কেল্লা</h3>
+                
+            </div>
+        </div>
+        <div class="card">
+            <img src="gayghat.jpg">
+            <div class="card-content">
+                <h3>গায় ঘাট </h3>
+                
+            </div>
+        </div>
+        <div class="card">
+            <img src="gangarati.jpg">
+            <div class="card-content">
+                <h3>গঙ্গা আরতী</h3>
+                
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="cr.jpg">
+            <div class="card-content">
+                <h3>জল যাত্রা</h3>
+            </div>
+        </div>
+         <div class="card">
+            <img src="vpia.jpg">
+            <div class="card-content">
+                <h3>পান</h3>
+            </div>
+        </div>
+ <div class="card">
+            <img src="mssp.jpg">
+            <div class="card-content" >
+                <h3>বেনারসী শাড়ী</h3>
+<br>
+                <a href="https://youtube.com/shorts/wv_PS79UtOg?si=Z5aSIa0kJfdjqUeS" class="vid">video</a>
+            </div>
+     
+         
+     
+        </div>
+      
+
+ <div class="card">
+            <img src="aydh.jpg">
+            <div class="card-content">
+                <h3>অযোধ্যা</h3>
+            </div>
+        </div>
+
+ <div class="card">
+            <img src="mkgh.jpg">
+            <div class="card-content">
+                <h3>মনিকর্ণিকা ঘাট</h3>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- PACKAGE -->
+<section class="package">
+    <h2 class="section-title">Tour Package</h2>
+
+    <h3>3 দিন / 2 রাত্রি</h3>
+
+    <div class="price"> হোটেল , হোম স্টে & Trust helpdesk দেখুন</div>
+
+    <p>
+        Hotel & Stay • Tour Guide • Boat Ride • Ganga Aarti • Local Sightseeing • Banarasi Sarees
+    </p>
+
+    <br>
+
+    <a href="thd.jpg" class="btn">Trust Help Desk</a>
+    <a href="yy.html" class="btn">আরও স্টে খুজুন</a>
+    
+</section>
+
+<!-- GALLERY -->
+ <fieldset>
+    <legend style="color:rgba(192, 14, 247, 0.527); text-align: center; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-style: italic;font-size: larger;">স্টে এবং রেস্টুরেন্ট সুপারিশ </legend>
+<section>
+    <h2 class="section-title">কাশী বিশ্বনাথ গেস্ট হাউস</h2>
+
+    <div class="gallery">
+        <div class="cards">
+            <div class="card">
+        <img src="kvgh.jpg" onclick="k()">
+        <script>
+            function k(){
+            window.location.href="kvgh.jpg"
+            }
+        </script>
+            </div>
+
+<div class="card">
+        <img src="upikv.jpg" onclick="k1()">
+        <script>
+            function k1(){
+            window.location.href="upikv.jpg"
+            }
+        </script>
+
+</div>
+            <div class="card">
+        <img src="wifikv.jpg" onclick="k2()">
+        <script>
+            function k2(){
+            window.location.href="wifikv.jpg"
+            }
+        </script>
+            </div>
+
+<div class="card">
+        <img src="mkva.jpg" onclick="k3()">
+        <script>
+            function k3(){
+            window.location.href="mkva.jpg"
+            }
+        </script>
+
+</div>
+            <div class="card">
+        
+        <img src="mkvb.jpg" onclick="k4()">
+        <script>
+            function k4(){
+            window.location.href="mkvb.jpg"
+            }
+        </script>
+            </div>
+
+<div class="card">
+        <img src="kvgha.jpg" onclick="k5()">
+        <script>
+            function k5(){
+            window.location.href="kvgha.jpg"
+            }
+        </script>
+
+</div>
+            <div class="card">
+
+        <img src="kvghb.jpg"onclick="k6()">
+        <script>
+            function k6(){
+            window.location.href="kvghb.jpg"
+            }
+        </script>
+            </div>
+            <div class="card">
+        <img src="kvn.jpg" onclick="k7()">
+        <script>
+            function k7(){
+            window.location.href="https://www.youtube.com/shorts/kIDUGAX8kz0"
+            }
+        </script>
+            </div>
+        </div>
+        
+    
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">হোটেল সত্য ইন </h2>
+
+    <div class="gallery">
+        
+
+<div class="cards">
+
+    <div class="card">
+        <img src="hsia.jpg" onclick="f()">
+        <script>
+            function f(){
+            window.location.href="hsia.jpg"
+            }
+        </script>
+
+    </div>
+
+<div class="card">
+        <img src="hsib.jpg" onclick="f1()">
+        <script>
+            function f1(){
+            window.location.href="hsib.jpg"
+            }
+        </script>
+
+</div>
+
+<div class="card">
+        <img src="hsic.jpg" onclick="f2()">
+        <script>
+            function f2(){
+            window.location.href="hsic.jpg"
+            }
+        </script>
+
+</div>
+
+<div class="card">
+        <img src="hsid.jpg" onclick="f3()">
+        <script>
+            function f3(){
+            window.location.href="hsid.jpg"
+            }
+        </script>
+
+</div>
+        
+<div class="card">
+        <img src="hsif.jpg" onclick="f4()">
+        <script>
+            function f4(){
+            window.location.href="hsif.jpg"
+            }
+        </script>
+        
+</div>
+
+<div class="card">
+        <img src="hsig.jpg" onclick="f5()">
+        <script>
+            function f5(){
+            window.location.href="hsig.jpg"
+            }
+        </script>
+
+</div>
+
+<div class="card">
+        <img src="hsih.jpg"onclick="f6()">
+        <script>
+            function f6(){
+            window.location.href="hsih.jpg"
+            }
+        </script>
+
+</div>
+
+<div class="card">
+        <img src="hsii.jpg" onclick="f7()">
+        <script>
+            function f7(){
+            window.location.href="hsii.jpg"
+            }
+        </script>
+
+</div>
+
+<div class="card">
+        <img src="hsij.jpg" onclick="f8()">
+        <script>
+            function f8(){
+            window.location.href="hsij.jpg"
+            }
+        </script>
+
+</div>
+
+<div class="card">
+        <img src="hsi.jpg" onclick="f9()">
+        <script>
+            function f9(){
+            window.location.href="https://www.youtube.com/shorts/k3RAcLFakC4"
+            }
+        </script>
+
+</div>
+
+</div>
+    </div>
+</section>
+
+</fieldset>
+    <fieldset>
+        <legend style="color:rgba(192,14,247,0.527) ; text-align:center; font-family:'Segoe UI', Tahoma , Geneva , Verdana ,sans-serif; font-style:italic ;font-size:larger">ম্যাপ ও দিক গুলি</legend>
+        <a href="https://www.google.com/maps/dir//@22.4559104,88.0836608,7z?entry=ml&utm_campaign=ml-ardl&coh=230964%2C230964">ম্যাপ এবং দিক দেখুন</a>
+    </fieldset>
+    <fieldset>
+        <legend style="color:rgba(192,14,247,0.527) ; text-align:center; font-family:'Segoe UI', Tahoma , Geneva , Verdana ,sans-serif; font-style:italic ;font-size:larger">Signin or Login </legend>
+        <a href="login.html">Login</a> or
+        <a href="signin.html">Signin</a> <br> 
+        <center><a href="p.html">Your account</a></center>
+    </fieldset>
+<fieldset>
+    <legend style="color:rgba(192, 14, 247, 0.527); text-align: center; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-style: italic;font-size: larger;">মাতৃ ভাষা</legend>
+    <a href="dyfH.html">हिन्दी</a> <a href="dyf.html"> English</a>
+</fieldset>
+
+
+
+<footer>
+    &copy;Debarghya 2026 
+</footer>
+
+</body>
+</html>
